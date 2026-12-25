@@ -1,5 +1,5 @@
-@font-face{font-family:Fredoka;src:url(/petmusclearms/art/fredoka-latin-wght-normal.woff2);font-weight:300 700;font-display:swap}
-@font-face{font-family:Nunito;src:url(/petmusclearms/art/nunito-latin-wght-normal.woff2);font-weight:200 1000;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/dog-middle-finger-arms/art/fredoka-latin-wght-normal.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(/dog-middle-finger-arms/art/nunito-latin-wght-normal.woff2);font-weight:200 1000;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#241e1b;--hot:#ff6127;--muted:#706961;--line:#e5ded3}
 body{background:#fffbf3;color:var(--ink);font:700 16px Nunito,sans-serif;margin:0;padding:0 16px}

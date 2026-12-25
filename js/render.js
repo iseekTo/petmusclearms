@@ -7,7 +7,7 @@ function surface(w,h){
 export async function loadArt(){
   await Promise.all(['tattoo.png','props.png'].map(async name=>{
     const img=new Image()
-    img.src='/petmusclearms/art/'+name
+    img.src='/dog-middle-finger-arms/art/'+name
     await img.decode()
     images[name.split('.')[0]]=img
   }))
