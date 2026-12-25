@@ -1,6 +1,6 @@
 import {cpSync,readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {gitLastmod} from './git-lastmod.mjs'
-const {SITE_ORIGIN='https://iseekto.github.io/petmusclearms',GA_ID:ga='',CLARITY_ID:clarity='',API_ORIGIN:api=''}=process.env
+const {SITE_ORIGIN='https://iseekto.github.io/dog-middle-finger-arms',GA_ID:ga='',CLARITY_ID:clarity='',API_ORIGIN:api=''}=process.env
 const site=new URL(SITE_ORIGIN)
 if(site.protocol!=='https:'||api&&!/^https:\/\/[a-z0-9.-]+$/.test(api))throw Error('Invalid site or API URL')
 const base=site.pathname.replace(/\/$/,'')

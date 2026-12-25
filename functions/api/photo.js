@@ -19,7 +19,7 @@ export async function edit(request,env,ip,send=fetch){
   const db=env.DB,now=Date.now(),key=crypto.randomUUID()
   const visitor=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode((env.IP_SALT||env.OPENAI_API_KEY)+'|'+ip)))).join('-')
   const assets=await Promise.all(['tattoo','props'].map(name=>env.ASSETS.fetch(new URL('/art/'+name+'.png',url).href)))
-  if(assets.some(a=>!a.ok))return error(busy,503)
+  if(assets.some(a=>!a.ok)){console.error('photo references unavailable',assets.map(a=>a.status).join(','));return error(busy,503)}
   const form=new FormData()
   form.set('model','gpt-image-2.5-sunburst')
   form.set('size','1536x1536')
@@ -57,7 +57,7 @@ Show the entire costume in each square with comfortable margins. Fit realistic w
     const cost=8*u.input_tokens-3*text+30*u.output_tokens
     await db.prepare('UPDATE edits SET cost=? WHERE id=?').bind(cost,key).run()
   }
-  if(!json.data?.[0]?.b64_json)return error(busy,503)
+  if(!json.data?.[0]?.b64_json){console.error('photo provider returned no image');return error(busy,503)}
   return new Response(Uint8Array.from(atob(json.data[0].b64_json),v=>v.charCodeAt(0)),{headers:{'Content-Type':'image/png','Cache-Control':'no-store'}})
 }
 export async function onRequestPost({request,env}){
