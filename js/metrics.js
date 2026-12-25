@@ -82,7 +82,7 @@ export function ask(){
     if(!answer)return
     send.disabled=skip.disabled=true
     try{
-      const r=await fetch('https://dog-middle-finger-arms-api.liyubo683.workers.dev/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,answer,platform,path})})
+      const r=await fetch('https://petmusclearms-api.liyubo683.workers.dev/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,answer,platform,path})})
       if(!r.ok)throw Error()
       store('cooldown',Number.MAX_SAFE_INTEGER,true)
       trackEvent('ai_survey_submit')

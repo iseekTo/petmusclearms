@@ -141,7 +141,7 @@ async function generate(){
   $('progress').textContent='Creating all four looks… This can take a minute.'
   trackEvent('generate_start',look.id)
   try{
-    const res=await fetch('https://dog-middle-finger-arms-api.liyubo683.workers.dev/api/photo?look='+look.id,{method:'POST',body:source,signal:AbortSignal.timeout(165000)})
+    const res=await fetch('https://petmusclearms-api.liyubo683.workers.dev/api/photo?look='+look.id,{method:'POST',body:source,signal:AbortSignal.timeout(165000)})
     if(!res.ok){
       const data=await res.json().catch(()=>({}))
       throw Error(data.message||'Photo service unreachable. Refresh this page and try again.')
