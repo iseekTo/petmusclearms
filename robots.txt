@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iseekto.github.io/petmusclearms/sitemap.xml
